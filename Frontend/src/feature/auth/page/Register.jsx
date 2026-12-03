@@ -1,9 +1,38 @@
-
 import React, { useState } from "react";
-
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { useAuth } from "../hooks/useAuth";
 export default function Register() {
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [localError, setLocalError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const navigate = useNavigate();
+  const { HandleRegister } = useAuth();
+  const { loading, error } = useSelector((state) => state.auth);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setLocalError("");
+
+    if (password !== confirmPassword) {
+      setLocalError("Passwords do not match.");
+      return;
+    }
+
+    try {
+      await HandleRegister({ email, username, password });
+      navigate("/"); // registration ke baad jis route par bhejna ho
+    } catch {
+      error: "register me errer aa rha ha "
+    }
+  }
+
+  const displayError = localError || error;
 
   return (
     <div className="h-screen flex bg-[#080D0E] text-white">
@@ -39,17 +68,26 @@ export default function Register() {
           </div>
 
           {/* Register Form */}
-          <form className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4">
 
-            {/* Full Name */}
+            {/* Error Alert */}
+            {displayError && (
+              <div className="px-4 py-2.5 rounded-lg bg-red-500/10 border border-red-500/40 text-xs text-red-300">
+                {displayError}
+              </div>
+            )}
+
+            {/* Username / Full Name */}
             <div>
               <label className="block text-xs text-[#C0D0CA] mb-2.5">
-                Full Name
+                Username
               </label>
 
               <input
                 type="text"
-                placeholder="Enter your full name"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="Enter your username"
                 required
                 className="w-full px-4 py-3 rounded-lg bg-[#131D1E] border border-[#263B37] text-sm text-white placeholder-[#62746E] outline-none focus:border-[#64F5D2]/70 transition-all"
               />
@@ -63,6 +101,8 @@ export default function Register() {
 
               <input
                 type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
                 required
                 className="w-full px-4 py-3 rounded-lg bg-[#131D1E] border border-[#263B37] text-sm text-white placeholder-[#62746E] outline-none focus:border-[#64F5D2]/70 transition-all"
@@ -78,6 +118,8 @@ export default function Register() {
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   placeholder="Create a password"
                   required
                   className="w-full px-4 py-3 pr-12 rounded-lg bg-[#131D1E] border border-[#263B37] text-sm text-white placeholder-[#62746E] outline-none focus:border-[#64F5D2]/70 transition-all"
@@ -103,6 +145,8 @@ export default function Register() {
               <div className="relative">
                 <input
                   type={showConfirmPassword ? "text" : "password"}
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Confirm your password"
                   required
                   className="w-full px-4 py-3 pr-12 rounded-lg bg-[#131D1E] border border-[#263B37] text-sm text-white placeholder-[#62746E] outline-none focus:border-[#64F5D2]/70 transition-all"
@@ -142,9 +186,10 @@ export default function Register() {
             {/* Register Button */}
             <button
               type="submit"
-              className="w-full py-3 rounded-lg bg-[#64F5D2] text-[#071311] text-sm font-semibold hover:bg-[#8BFFE3] hover:shadow-[0_0_20px_rgba(100,245,210,0.15)] transition-all duration-300"
+              disabled={loading}
+              className="w-full py-3 rounded-lg bg-[#64F5D2] text-[#071311] text-sm font-semibold hover:bg-[#8BFFE3] hover:shadow-[0_0_20px_rgba(100,245,210,0.15)] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-300"
             >
-              Create Account →
+              {loading ? "Creating Account..." : "Create Account →"}
             </button>
 
           </form>
@@ -171,10 +216,7 @@ export default function Register() {
         </div>
       </div>
 
-
-
       {/* RIGHT SIDE - ANIMATED AI DESIGN */}
-
       <div className="hidden lg:flex w-1/2 min-h-screen flex-col justify-between p-12 bg-[#080D0E] relative overflow-hidden">
 
         {/* BACKGROUND GRID */}
@@ -235,7 +277,6 @@ export default function Register() {
           </p>
 
           {/* ANIMATED AI ARTWORK */}
-
           <div className="relative w-full h-[390px] flex items-center justify-center overflow-hidden">
 
             {/* CENTER GLOW */}
@@ -351,8 +392,6 @@ export default function Register() {
         </div>
 
       </div>
-
-
 
     </div>
   );

@@ -1,8 +1,26 @@
-
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { useAuth } from "../hook/useAuth"; // apne path ke hisaab se adjust karein
 
 export default function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+
+  const navigate = useNavigate();
+  const { HandleLogin } = useAuth();
+  const { loading, error } = useSelector((state) => state.auth);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    try {
+      await HandleLogin({ email, password });
+      navigate("/"); // login ke baad jis route par bhejna ho (e.g. "/dashboard" ya "/")
+    } catch {
+      error: "login krne me error aa rhi hai"
+    }
+  }
 
   return (
     <div className="min-h-screen flex bg-[#080D0E] text-white">
@@ -150,7 +168,16 @@ export default function Login() {
           </div>
 
           {/* Form */}
-          <form className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-5">
+
+            {/* Error Alert */}
+            {error && (
+              <div className="px-4 py-2.5 rounded-lg
+                bg-red-500/10 border border-red-500/40
+                text-xs text-red-300">
+                {error}
+              </div>
+            )}
 
             {/* Email */}
             <div>
@@ -161,6 +188,8 @@ export default function Login() {
 
               <input
                 type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
                 required
                 className="w-full px-4 py-3 rounded-lg
@@ -182,6 +211,8 @@ export default function Login() {
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
                   required
                   className="w-full px-4 py-3 pr-12
@@ -240,14 +271,16 @@ export default function Login() {
             {/* Button */}
             <button
               type="submit"
+              disabled={loading}
               className="w-full py-3 rounded-lg
                 bg-[#64F5D2] text-[#071311]
                 text-sm font-semibold
                 hover:bg-[#8BFFE3]
                 hover:shadow-[0_0_20px_rgba(100,245,210,0.15)]
+                disabled:opacity-60 disabled:cursor-not-allowed
                 transition-all duration-300">
 
-              Sign In to Ethos AI →
+              {loading ? "Signing In..." : "Sign In to Ethos AI →"}
 
             </button>
 
