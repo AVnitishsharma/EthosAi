@@ -9,7 +9,7 @@ export function validate (req, res, next) {
 }
 
 export const registerValidation = [
-  body("userName")
+  body("username")
     .trim()
     .notEmpty()
     .withMessage("User name is required")

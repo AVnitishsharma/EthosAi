@@ -1,10 +1,16 @@
 import { RouterProvider } from "react-router";
 import { router } from "./app.routes.jsx";
+import { useAuth } from "../feature/auth/hook/useAuth.js";
+import { useEffect } from "react";
 
 const App = () => {
-  return (
-    <RouterProvider router={router} />
-  )
-}
+  const { HandleGetMe } = useAuth();
 
-export default App
+  useEffect(() => {
+    HandleGetMe();
+  }, []);
+
+  return <RouterProvider router={router} />;
+};
+
+export default App;

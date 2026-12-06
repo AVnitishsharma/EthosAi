@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useSelector } from "react-redux";
 import { useAuth } from "../hook/useAuth"; // apne path ke hisaab se adjust karein
 

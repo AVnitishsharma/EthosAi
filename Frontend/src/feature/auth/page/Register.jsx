@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useSelector } from "react-redux";
-import { useAuth } from "../hooks/useAuth";
+import { useAuth } from "../hook/useAuth";
 export default function Register() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");

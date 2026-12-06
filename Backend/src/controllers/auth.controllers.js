@@ -4,10 +4,10 @@ import { sendEmail } from "../services/mail.service.js";
 
 export const registerUser = async (req, res) => {
   try {
-    const { userName, email, password } = req.body;
+    const { username, email, password } = req.body;
 
     const existingUser = await userModel.findOne({ 
-      $or: [{ email }, { userName }] 
+      $or: [{ email }, { username }] 
     });
 
     if (existingUser) {
@@ -18,7 +18,7 @@ export const registerUser = async (req, res) => {
       });
     } 
 
-    const user = await userModel.create({ userName, email, password });
+    const user = await userModel.create({ username, email, password });
     
     const token = jwt.sign({ email: user.email }, process.env.JWT_SECRET);
 
@@ -26,7 +26,7 @@ export const registerUser = async (req, res) => {
         to: email,
         subject: "Welcome to Perplexity!",
         html: 
-          `<p>Hello ${userName},</p><p>Thank you for registering at Perplexity. We're excited to have you on board!</p>
+          `<p>Hello ${username},</p><p>Thank you for registering at Perplexity. We're excited to have you on board!</p>
         
           <p>Please verify your email address by clicking the link below:</p>
           <p><a href="http://localhost:3000/api/auth/verify-email?token=${token}">Verify Email</a></p>
@@ -39,7 +39,7 @@ export const registerUser = async (req, res) => {
       message: "User registered successfully", 
       user: {
         id: user._id,
-        userName: user.userName,
+        username: user.username,
         email: user.email
       },
       token,
@@ -137,7 +137,7 @@ export const loginUser = async (req, res) => {
       message: "Login successful",
       user: {
         id: user._id,
-        userName: user.userName,
+        username: user.username,
         email: user.email
       },
       token,

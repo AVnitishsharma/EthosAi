@@ -1,12 +1,17 @@
 import { createBrowserRouter } from "react-router";
 import Login from "../feature/auth/page/Login";
 import Register from "../feature/auth/page/Register";
+import Dasword from "../feature/chat/page/Dasword";
+import Protected from "../feature/auth/components/Protected";
 
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <h1>Home page</h1>,
+    element: 
+      <Protected>
+        <Dasword/>
+      </Protected>,
   },
   {
     path: "/login",
