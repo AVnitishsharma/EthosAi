@@ -17,6 +17,10 @@ const Protected = ({ children }) => {
     return <Navigate to="/login" replace />;
   }
 
+  if (user.verified === false) {
+  return <Navigate to="/verify-email" replace />;
+}
+
   return children;
 };
 
