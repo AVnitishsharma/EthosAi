@@ -13,7 +13,7 @@ export default function Register() {
 
   const navigate = useNavigate();
   const { HandleRegister } = useAuth();
-  const { loading, error } = useSelector((state) => state.auth);
+  const { loading, error, user } = useSelector((state) => state.auth);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -30,6 +30,10 @@ export default function Register() {
     } catch {
       error: "register me errer aa rha ha "
     }
+  }
+
+  if(!loading && user){
+    return navigate("/")
   }
 
   const displayError = localError || error;

@@ -1,6 +1,7 @@
 import { useDispatch } from "react-redux";
 import { register, login, getme } from "../service/auth.api";
 import { setUser, setLoading, setError } from "../auth.slice";
+import { Navigate } from "react-router";
 
 export function useAuth() {
   const dispatch = useDispatch();
@@ -31,14 +32,29 @@ export function useAuth() {
       dispatch(setError(null));
 
       const data = await login({ email, password });
+
+      // Check email verification
+      if (data.verified === false || data.user?.verified === false) {
+        dispatch(setUser(null));
+
+        return {
+          success: false,
+          verified: false,
+          message: "Please verify your email first"
+        };
+      }
+
       dispatch(setUser(data.user ?? data));
+
       return data;
+
     } catch (error) {
       const message =
         error.response?.data?.message || "Login failed";
 
       dispatch(setError(message));
       throw error;
+
     } finally {
       dispatch(setLoading(false));
     }
@@ -52,8 +68,6 @@ export function useAuth() {
 
       const data = await getme();
       const userData = data.user ?? data;
-
-      console.log("USER DATA:", userData);
 
       dispatch(setUser(userData));
       return userData;

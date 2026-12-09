@@ -10,7 +10,7 @@ export default function Login() {
 
   const navigate = useNavigate();
   const { HandleLogin } = useAuth();
-  const { loading, error } = useSelector((state) => state.auth);
+  const { loading, error, user } = useSelector((state) => state.auth);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -20,6 +20,10 @@ export default function Login() {
     } catch {
       error: "login krne me error aa rhi hai"
     }
+  }
+
+  if(!loading && user){
+    return navigate("/")
   }
 
   return (

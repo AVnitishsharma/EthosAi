@@ -6,9 +6,6 @@ const Protected = ({ children }) => {
     (state) => state.auth
   );
 
-  console.log("User Protected:", user);
-  console.log("Loading:", loading);
-
   if (loading) {
     return <h1>Loading...</h1>;
   }
@@ -18,8 +15,8 @@ const Protected = ({ children }) => {
   }
 
   if (user.verified === false) {
-  return <Navigate to="/verify-email" replace />;
-}
+    return <Navigate to="/verify-email" replace />;
+  }
 
   return children;
 };
