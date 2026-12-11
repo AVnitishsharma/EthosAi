@@ -1,21 +1,21 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
-const chatSchema = new mongoose.Schema({
-  users: [
-    {
+const chatSchema = new mongoose.Schema(
+  {
+    user: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User"
-    }
-  ],
-  messages: [
-    {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Message"
-    }
-  ]
-}, {
-  timestamps: true
-});
+      ref: 'user',
+      required: true,
+    },
+    title: {
+      type: String,
+      default: 'New Chat',
+      trim: true,
+    },
+  },
+  { timestamps: true }
+);
 
-const chatModel = mongoose.model("Chat", chatSchema);
+const chatModel = mongoose.model('Chat', chatSchema);
+
 export default chatModel;

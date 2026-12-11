@@ -1,22 +1,25 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
-const massageSchema = new mongoose.Schema(
+const messageSchema = new mongoose.Schema(
   {
-    title: {
-      type: String,
-      trim: true,
-      required: [true, "Title is required"]
+    chat: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Chat',
+      required: true,
     },
-    description: {
+    context: {
       type: String,
-      trim: true,
-      required: [true, "Description is required"]
-    }
+      required: true,
+    },
+    role: {
+      type: String,
+      enum: ['user', 'ai'],
+      required: true,
+    },
   },
-  {
-    timestamps: true
-  }
+  { timestamps: true }
 );
 
-const massageModel = mongoose.model("Massage", massageSchema);
-export default massageModel;
+const messageModel = mongoose.model('Message', messageSchema);
+
+export default messageModel;
